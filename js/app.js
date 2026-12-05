@@ -1,13 +1,49 @@
+const INGREDIENT_ICONS = {
+  "Картофель": "🥔",
+  "Помидоры": "🍅",
+  "Огурцы": "🥒",
+  "Лук": "🧅",
+  "Чеснок": "🧄",
+  "Морковь": "🥕",
+  "Болгарский перец": "🫑",
+  "Зелень": "🌿",
+  "Капуста": "🥬",
+  "Яйца": "🥚",
+  "Молоко": "🥛",
+  "Сыр": "🧀",
+  "Сметана": "🫙",
+  "Творог": "🥣",
+  "Сливочное масло": "🧈",
+  "Кефир": "🥛",
+  "Куриное филе": "🍗",
+  "Фарш": "🥩",
+  "Спагетти": "🍝",
+  "Рис": "🍚",
+  "Гречка": "🌾",
+  "Мука": "🌾",
+  "Хлеб": "🍞",
+  "Консервированный тунец": "🐟",
+  "Яблоко": "🍎",
+  "Сахар": "🧂"
+};
+
+function getIngredientIcon(name) {
+  return INGREDIENT_ICONS[name] || "🍽️";
+}
+
 const SHELVES = [
   {
+    icon: "🥬",
     title: "Овощи и зелень",
     items: ["Картофель", "Помидоры", "Огурцы", "Лук", "Чеснок", "Морковь", "Болгарский перец", "Зелень", "Капуста"]
   },
   {
+    icon: "🥚",
     title: "Молочное и яйца",
     items: ["Яйца", "Молоко", "Сыр", "Сметана", "Творог", "Сливочное масло", "Кефир"]
   },
   {
+    icon: "🌾",
     title: "Мясо, крупы и бакалея",
     items: ["Куриное филе", "Фарш", "Спагетти", "Рис", "Гречка", "Мука", "Хлеб", "Консервированный тунец"]
   }
@@ -193,17 +229,26 @@ function renderShelves(filterText = "") {
     const filteredItems = shelf.items.filter(item => item.toLowerCase().includes(query));
     if (filteredItems.length === 0) return "";
 
+    const selectedOnShelf = shelf.items.filter(item => selectedIngredients.has(item)).length;
+
     return `
       <div class="shelf-box">
-        <div class="shelf-title">${shelf.title}</div>
+        <div class="shelf-head">
+          <div class="shelf-title">${shelf.icon} ${shelf.title}</div>
+          <span class="shelf-counter">${selectedOnShelf}/${shelf.items.length}</span>
+        </div>
         <div class="shelf-items">
-          ${filteredItems.map(item => `
-            <button type="button"
-              class="ing-chip ${selectedIngredients.has(item) ? "selected" : ""}"
-              onclick="toggleIngredient('${item}')">
-              ${item}
-            </button>
-          `).join("")}
+          ${filteredItems.map(item => {
+            const isSelected = selectedIngredients.has(item);
+            return `
+              <button type="button"
+                class="ing-chip ${isSelected ? "selected" : ""}"
+                onclick="toggleIngredient('${item}')">
+                <span>${getIngredientIcon(item)}</span>
+                <span>${item}${isSelected ? " ✓" : ""}</span>
+              </button>
+            `;
+          }).join("")}
         </div>
       </div>
     `;
@@ -231,7 +276,8 @@ function renderSelectedPills() {
 
   wrap.innerHTML = Array.from(selectedIngredients).map(item => `
     <button type="button" class="pill-active" onclick="toggleIngredient('${item}')">
-      ${item} &times;
+      <span>${getIngredientIcon(item)}</span>
+      <span>${item} &times;</span>
     </button>
   `).join("");
 }
@@ -283,7 +329,9 @@ function renderRecipes() {
             <p class="recipe-desc">${r.description}</p>
             <div class="tags-wrap">
               ${r.ingredients.map(ing => `
-                <span class="tag ${selectedIngredients.has(ing) ? "have" : "missing"}">${ing}</span>
+                <span class="tag ${selectedIngredients.has(ing) ? "have" : "missing"}">
+                  ${getIngredientIcon(ing)} ${ing}
+                </span>
               `).join("")}
             </div>
           </div>
@@ -317,7 +365,7 @@ function openRecipeModal(id) {
     <div class="tags-wrap" style="margin-bottom: 16px;">
       ${recipe.ingredients.map(ing => `
         <span class="tag ${selectedIngredients.has(ing) ? "have" : "missing"}">
-          ${ing} ${selectedIngredients.has(ing) ? "(есть)" : "(нужно докупить)"}
+          ${getIngredientIcon(ing)} ${ing} ${selectedIngredients.has(ing) ? "(есть)" : "(нужно докупить)"}
         </span>
       `).join("")}
     </div>
@@ -379,7 +427,7 @@ function updatePreview() {
 
   const list = newIngredients.value.split(",").map(s => s.trim()).filter(Boolean);
   document.getElementById("prevIngredients").innerHTML = (list.length ? list : ["Творог", "Яйца"])
-    .map(item => `<span class="tag">${item}</span>`).join("");
+    .map(item => `<span class="tag">${getIngredientIcon(item)} ${item}</span>`).join("");
 }
 
 [newTitle, newCategory, newTime, newCalories, newIngredients, newImage, newDescription].forEach(el => {
@@ -431,7 +479,7 @@ if (contactForm && contactStatus) {
   });
 }
 
-// Калькулятор годовых расходов прототипа (из aaa — О стартапе)
+// Калькулятор годовых расходов прототипа
 const calcDomain = document.getElementById("calcDomain");
 const calcHosting = document.getElementById("calcHosting");
 const calcSupport = document.getElementById("calcSupport");
