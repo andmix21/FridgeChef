@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Сервис подбора рецептов по продуктам из холодильника.">
+    <title>
+      Контакты — FridgeChef
+    </title>
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      К содержимому
+    </a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">
+          <img src="../assets/logo.svg" width="170" height="38" alt="FridgeChef — подбор рецептов">
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">
+          Меню
+        </button>
+        <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+          <a href="../index.html">
+            Главная
+          </a>
+          <a href="add-recipe.html">
+            Добавить рецепт
+          </a>
+          <a href="users.html">
+            Пользователи
+          </a>
+          <a href="presentation.html">
+            О стартапе
+          </a>
+          <a href="auth.html" id="loginLink">
+            Войти
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <h1>
+        Контакты
+      </h1>
+      <div class="two-col">
+        <section class="panel">
+          <h2>
+            Связаться с нами
+          </h2>
+          <div id="contactAlert" class="alert" role="status">
+          </div>
+          <form id="contactForm" data-form="contact" novalidate>
+            <div class="form-group">
+              <label for="cName">
+                Имя
+              </label>
+              <input class="form-control" id="cName" name="cName" type="text" required minlength="2">
+              <span class="err" role="alert">
+              </span>
+            </div>
+            <div class="form-group">
+              <label for="cMail">
+                E-mail
+              </label>
+              <input class="form-control" id="cMail" name="cMail" type="email" required>
+              <span class="err" role="alert">
+              </span>
+            </div>
+            <div class="form-group">
+              <label for="cText">
+                Сообщение
+              </label>
+              <textarea class="form-control" id="cText" rows="4" required minlength="5">
+              </textarea>
+              <span class="err" role="alert">
+              </span>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              Отправить
+            </button>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>
+            Реквизиты
+          </h2>
+          <p>
+            E-mail:
+            <a href="mailto:hello@fridgechef.example">
+              hello@fridgechef.example
+            </a>
+          </p>
+          <p>
+            Репозиторий: GitHub (учебный проект)
+          </p>
+          <p>
+            Ответ — в течение 2 рабочих дней.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>
+            FridgeChef
+          </strong>
+          &copy; 2026 — курсовой проект, прототип клиентской части.
+          <br>
+          Контакты:
+          <a href="mailto:hello@fridgechef.example">
+            hello@fridgechef.example
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="about.html">
+            О нас
+          </a>
+          <a href="contacts.html">
+            Контакты
+          </a>
+          <a href="help.html">
+            Помощь
+          </a>
+          <a href="admin.html">
+            Админ-панель
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous">
+    </script>
+    <script src="../js/app.js">
+    </script>
+  </body>
+</html>
