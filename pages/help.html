@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Сервис подбора рецептов по продуктам из холодильника.">
+    <title>
+      Помощь — FridgeChef
+    </title>
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      К содержимому
+    </a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">
+          <img src="../assets/logo.svg" width="170" height="38" alt="FridgeChef — подбор рецептов">
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">
+          Меню
+        </button>
+        <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+          <a href="../index.html">
+            Главная
+          </a>
+          <a href="add-recipe.html">
+            Добавить рецепт
+          </a>
+          <a href="users.html">
+            Пользователи
+          </a>
+          <a href="presentation.html">
+            О стартапе
+          </a>
+          <a href="auth.html" id="loginLink">
+            Войти
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <h1>
+        Помощь
+      </h1>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="true">
+          Как подобрать рецепт?
+        </button>
+        <div class="faq-a">
+          Отметьте продукты на главной странице — карточки отсортируются по проценту совпадения.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="true">
+          Что значит «докупить»?
+        </button>
+        <div class="faq-a">
+          Это количество ингредиентов рецепта, которых нет среди отмеченных вами продуктов.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="true">
+          Как добавить свой рецепт?
+        </button>
+        <div class="faq-a">
+          Войдите в аккаунт, откройте «Добавить рецепт», заполните поля и сохраните.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="true">
+          Как сохранить рецепт в избранное?
+        </button>
+        <div class="faq-a">
+          Нажмите значок сердечка на карточке — рецепт появится в личном кабинете.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="true">
+          Какие требования к паролю?
+        </button>
+        <div class="faq-a">
+          Не менее 6 символов; ник — не менее 3, e-mail — корректного формата.
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>
+            FridgeChef
+          </strong>
+          &copy; 2026 — курсовой проект, прототип клиентской части.
+          <br>
+          Контакты:
+          <a href="mailto:hello@fridgechef.example">
+            hello@fridgechef.example
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="about.html">
+            О нас
+          </a>
+          <a href="contacts.html">
+            Контакты
+          </a>
+          <a href="help.html">
+            Помощь
+          </a>
+          <a href="admin.html">
+            Админ-панель
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous">
+    </script>
+    <script src="../js/app.js">
+    </script>
+  </body>
+</html>
