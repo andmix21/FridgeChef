@@ -196,6 +196,29 @@ function loadRecipes() {
 
 let recipes = loadRecipes();
 
+const burgerBtn = document.getElementById("burgerBtn");
+const mainNav = document.getElementById("mainNav");
+
+function closeMobileMenu() {
+  if (!burgerBtn || !mainNav) return;
+  mainNav.classList.remove("open");
+  burgerBtn.setAttribute("aria-expanded", "false");
+}
+
+if (burgerBtn && mainNav) {
+  burgerBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    const isOpen = mainNav.classList.toggle("open");
+    burgerBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.addEventListener("click", e => {
+    if (!mainNav.contains(e.target) && !burgerBtn.contains(e.target)) {
+      closeMobileMenu();
+    }
+  });
+}
+
 function navigateTo(route) {
   const targetView = document.getElementById(`view-${route}`);
   if (!targetView) return;
@@ -207,6 +230,7 @@ function navigateTo(route) {
     link.classList.toggle("active", link.getAttribute("data-route") === route);
   });
 
+  closeMobileMenu();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -270,7 +294,7 @@ function renderSelectedPills() {
   document.getElementById("statRecipesCount").textContent = recipes.length;
 
   if (selectedIngredients.size === 0) {
-    wrap.innerHTML = `<span class="empty-hint">Пока ничего не выбрано — выберите продукты ниже</span>`;
+    wrap.innerHTML = `<span class="empty-hint">Пока ничего не выбрано - выберите продукты ниже</span>`;
     return;
   }
 
@@ -387,6 +411,7 @@ document.getElementById("modalBackdrop").addEventListener("click", () => {
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     document.getElementById("recipeModal").classList.remove("open");
+    closeMobileMenu();
   }
 });
 
