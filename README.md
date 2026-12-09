@@ -77,3 +77,5 @@ chef-fridge/
 
 ---
 
+## Демо
+🔗 [https://andmix21.github.io/FridgeChef/](https://andmix21.github.io/FridgeChef/)
